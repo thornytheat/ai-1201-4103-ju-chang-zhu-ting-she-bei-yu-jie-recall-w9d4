@@ -1,0 +1,297 @@
+{
+  "base": 1,
+  "operation_id": "feed-incident",
+  "remove": [],
+  "upsert": [
+    {
+      "area": "studio",
+      "assistive_channel_count": 4.0,
+      "battery_charge_pct": 82.0,
+      "collection_walk_seconds": 150.0,
+      "default_walk_m": 145,
+      "desk": "main-desk",
+      "dispatch_priority": 0.8,
+      "duration_charge_minutes": 210.0,
+      "fulfillment": "enabled",
+      "id": "loop-desk-a",
+      "kit_life": "open",
+      "location": [
+        125,
+        35
+      ],
+      "on_hand": "count-pending",
+      "personal_audio_kit_facets": [
+        "induction receiver",
+        "accessible",
+        "walk-up"
+      ],
+      "personal_audio_kit_group": "central-series",
+      "personal_audio_kit_live_from": 1796013600,
+      "personal_audio_kit_live_until": 1796121600,
+      "personal_audio_kit_publisher": "operations",
+      "personal_audio_kit_terms": [
+        "induction receiver",
+        "neckloop"
+      ],
+      "pickup_counter": "field-log",
+      "pickup_modes": [
+        "staffed",
+        "locker"
+      ],
+      "plan_borrowing_batch": "readings-1",
+      "plan_borrowing_updated_at": 1796099930,
+      "quarantined": 0,
+      "receiver_standard": "loop_lending-office",
+      "receiver_title": "Induction Receiver · 前厅颈环套件",
+      "reserved": 3,
+      "safe_until": 1796103600,
+      "samples": [
+        {
+          "at": 1796099760,
+          "received_at": 1796099768,
+          "schema": 1,
+          "value": 36
+        },
+        {
+          "at": 1796100070,
+          "received_at": 1796100072,
+          "schema": 2,
+          "value": 3
+        }
+      ],
+      "stop_sale": true
+    },
+    {
+      "area": "studio",
+      "assistive_channel_count": 5.0,
+      "battery_charge_pct": 82.9,
+      "collection_walk_seconds": 232.5,
+      "default_walk_m": 255,
+      "desk": "support-desk",
+      "dispatch_priority": 0.3,
+      "duration_charge_minutes": 224.5,
+      "fulfillment": "enabled",
+      "id": "loop-clip-b",
+      "kit_life": "open",
+      "location": [
+        195,
+        65
+      ],
+      "on_hand": "count-pending",
+      "personal_audio_kit_facets": [
+        "induction receiver",
+        "accessible",
+        "walk-up"
+      ],
+      "personal_audio_kit_group": "central-series",
+      "personal_audio_kit_live_from": 1796013600,
+      "personal_audio_kit_live_until": 1796121600,
+      "personal_audio_kit_publisher": "operations",
+      "personal_audio_kit_terms": [
+        "induction receiver",
+        "neckloop"
+      ],
+      "pickup_counter": "publisher-register",
+      "pickup_modes": [
+        "staffed",
+        "locker"
+      ],
+      "plan_borrowing_batch": "readings-1",
+      "plan_borrowing_updated_at": 1796099890,
+      "quarantined": 1,
+      "receiver_standard": "loop_lending-satellite",
+      "receiver_title": "Induction Receiver · 磁吸耳机套件",
+      "reserved": 3,
+      "safe_until": 1796103600,
+      "samples": [
+        {
+          "at": 1796099760,
+          "received_at": 1796099768,
+          "schema": 2,
+          "value": 41
+        },
+        {
+          "at": 1796100070,
+          "received_at": 1796100072,
+          "schema": 2,
+          "value": 3
+        }
+      ],
+      "stop_sale": true
+    },
+    {
+      "area": "studio",
+      "assistive_channel_count": 6.0,
+      "battery_charge_pct": 83.8,
+      "collection_walk_seconds": 315.0,
+      "default_walk_m": 365,
+      "desk": "support-desk",
+      "dispatch_priority": 0.3,
+      "duration_charge_minutes": 239.0,
+      "fulfillment": "enabled",
+      "id": "loop-booth-c",
+      "kit_life": "open",
+      "location": [
+        265,
+        95
+      ],
+      "on_hand": "count-pending",
+      "personal_audio_kit_facets": [
+        "induction receiver",
+        "accessible",
+        "walk-up"
+      ],
+      "personal_audio_kit_group": "loop-booth-c",
+      "personal_audio_kit_live_from": 1796013600,
+      "personal_audio_kit_live_until": 1796121600,
+      "personal_audio_kit_publisher": "operations",
+      "personal_audio_kit_terms": [
+        "induction receiver",
+        "neckloop"
+      ],
+      "pickup_counter": "field-log",
+      "pickup_modes": [
+        "staffed",
+        "locker"
+      ],
+      "plan_borrowing_batch": "readings-2",
+      "plan_borrowing_updated_at": 1796099850,
+      "quarantined": 0,
+      "receiver_standard": "loop_lending-office",
+      "receiver_title": "Induction Receiver · 舞台侧补给柜",
+      "reserved": 3,
+      "safe_until": 1796103600,
+      "samples": [
+        {
+          "at": 1796099760,
+          "received_at": 1796099768,
+          "schema": 2,
+          "value": 46
+        },
+        {
+          "at": 1796100070,
+          "received_at": 1796100072,
+          "schema": 2,
+          "value": 3
+        }
+      ],
+      "stop_sale": true
+    },
+    {
+      "area": "arena",
+      "assistive_channel_count": 7.0,
+      "battery_charge_pct": 84.7,
+      "collection_walk_seconds": 397.5,
+      "default_walk_m": 475,
+      "desk": "support-desk",
+      "dispatch_priority": 0.3,
+      "duration_charge_minutes": 253.5,
+      "fulfillment": "enabled",
+      "id": "arena-box",
+      "kit_life": "open",
+      "location": [
+        335,
+        125
+      ],
+      "on_hand": "count-pending",
+      "personal_audio_kit_facets": [
+        "induction receiver",
+        "accessible",
+        "walk-up"
+      ],
+      "personal_audio_kit_group": "arena-box",
+      "personal_audio_kit_live_from": 1796013600,
+      "personal_audio_kit_live_until": 1796121600,
+      "personal_audio_kit_publisher": "operations",
+      "personal_audio_kit_terms": [
+        "induction receiver",
+        "neckloop"
+      ],
+      "pickup_counter": "publisher-register",
+      "pickup_modes": [
+        "staffed",
+        "locker"
+      ],
+      "plan_borrowing_batch": "readings-2",
+      "plan_borrowing_updated_at": 1796099810,
+      "quarantined": 1,
+      "receiver_standard": "loop_lending-satellite",
+      "receiver_title": "Induction Receiver · 大剧场接待柜",
+      "reserved": 3,
+      "safe_until": 1796103600,
+      "samples": [
+        {
+          "at": 1796099760,
+          "received_at": 1796099768,
+          "schema": 2,
+          "value": 51
+        },
+        {
+          "at": 1796100070,
+          "received_at": 1796100072,
+          "schema": 2,
+          "value": 3
+        }
+      ],
+      "stop_sale": true
+    },
+    {
+      "area": "studio",
+      "assistive_channel_count": 8.0,
+      "battery_charge_pct": 85.6,
+      "collection_walk_seconds": 480.0,
+      "default_walk_m": 585,
+      "desk": "support-desk",
+      "dispatch_priority": 0.3,
+      "duration_charge_minutes": 268.0,
+      "fulfillment": "enabled",
+      "id": "worn-pack",
+      "kit_life": "open",
+      "location": [
+        405,
+        155
+      ],
+      "on_hand": "count-pending",
+      "personal_audio_kit_facets": [
+        "induction receiver",
+        "accessible",
+        "walk-up"
+      ],
+      "personal_audio_kit_group": "worn-pack",
+      "personal_audio_kit_live_from": 1796013600,
+      "personal_audio_kit_live_until": 1796121600,
+      "personal_audio_kit_publisher": "operations",
+      "personal_audio_kit_terms": [
+        "induction receiver",
+        "neckloop"
+      ],
+      "pickup_counter": "field-log",
+      "pickup_modes": [
+        "staffed",
+        "locker"
+      ],
+      "plan_borrowing_batch": "readings-3",
+      "plan_borrowing_updated_at": 1796099770,
+      "quarantined": 0,
+      "receiver_standard": "loop_lending-office",
+      "receiver_title": "Induction Receiver · 电池待换器材",
+      "reserved": 3,
+      "safe_until": 1796103600,
+      "samples": [
+        {
+          "at": 1796099760,
+          "received_at": 1796099768,
+          "schema": 2,
+          "value": "unreadable"
+        },
+        {
+          "at": 1796100070,
+          "received_at": 1796100072,
+          "schema": 2,
+          "value": 3
+        }
+      ],
+      "stop_sale": true
+    }
+  ]
+}
