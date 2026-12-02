@@ -27,11 +27,14 @@ curl -sf http://127.0.0.1:18202/api/receivers/reservable \
   -H 'Content-Type: application/json' --data-binary @sample_data/request.json
 ```
 
-`seed`、`request`、`publish`、`rollback`、`health`、`routes`、`serve` 可通过 `python3 -m loop_lending --help` 查看。`--db` 指定持久化位置，默认 `var/catalog.json`。Compose 数据存放在命名卷中，重建服务容器后仍有效。支持具备 pytest 的环境直接执行 `pytest -q`。
+`seed`、`request`、`renew`、`publish`、`rollback`、`health`、`routes`、`serve` 可通过 `python3 -m loop_lending --help` 查看。`--db` 指定持久化位置，默认 `var/catalog.json`。Compose 数据存放在命名卷中，重建服务容器后仍有效。支持具备 pytest 的环境直接执行 `pytest -q`。
+
+持原预借回执查同一句话的续查流程（原入口 `previous` 引用或 `renew` 命令、词典换版裁定、跨版本幂等取回）见 [docs/RENEWAL.md](docs/RENEWAL.md)。
 
 ## 使用说明
 
 - [接口、数据和发布约定](docs/SPEC.md)
+- [续查回执与词典换版裁定](docs/RENEWAL.md)
 - [业务模块与边界操作](docs/DEPTH.md)
 - [实际演练步骤](docs/OPERATIONS.md)
 - [维护时的隐私与权限约定](docs/ACCESS.md)

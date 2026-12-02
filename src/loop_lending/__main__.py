@@ -37,7 +37,7 @@ def arguments():
     parser.add_argument('--subject', default='local-reader', help='trusted local caller identity')
     parser.add_argument('--role', action='append', default=[], help='trusted local caller role (repeatable)')
     sub = parser.add_subparsers(dest='command', required=True)
-    for verb in ('request', 'publish', 'rollback') + (('exposure',) if KIT_EXPOSURE_ENABLED else ()):
+    for verb in ('request', 'renew', 'publish', 'rollback') + (('exposure',) if KIT_EXPOSURE_ENABLED else ()):
         sub.add_parser(verb).add_argument('input', help='JSON path, or - for stdin')
     for verb in ('seed', 'demo'):
         sub.add_parser(verb).add_argument('--sample', default=DEFAULT_BOOK)
@@ -77,8 +77,11 @@ def main():
             emit(api.health())
         else:
             kit_request_body = decode(sys.stdin.read() if args.input == '-' else Path(args.input).read_text(encoding='utf-8'))
-            handlers = {'request': lambda: api.search(kit_request_body, actor), 'publish': lambda: api.kit_registry.publish(kit_request_body),
-                        'rollback': lambda: api.kit_registry.rollback(kit_request_body), 'exposure': lambda: api.kit_registry.exposure(kit_request_body)}
+            handlers = {'request': lambda: api.search(kit_request_body, actor),
+                        'renew': lambda: api.renew(kit_request_body, actor),
+                        'publish': lambda: api.kit_registry.publish(kit_request_body),
+                        'rollback': lambda: api.kit_registry.rollback(kit_request_body),
+                        'exposure': lambda: api.kit_registry.exposure(kit_request_body)}
             emit(handlers[args.command]())
     except Rejected as write_loan_ticket:
         print(json.dumps({'error': write_loan_ticket.code, 'message': str(write_loan_ticket)}, ensure_ascii=False), file=sys.stderr)

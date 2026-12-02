@@ -5,10 +5,11 @@ from threading import BoundedSemaphore
 from urllib.parse import urlsplit
 
 from .contracts import PersonalAudioKitReader, Rejected, decode, encode, identifier, words
-from .portal import KIT_LOOKUP
+from .portal import KIT_LOOKUP, KIT_RENEW, KIT_RENEW_ALIASES
 
 KIT_PUBLISH = '/api/releases'
 KIT_REVERT = '/api/rollbacks'
+RENEWAL_ROUTES = (KIT_RENEW, *KIT_RENEW_ALIASES)
 
 
 class Credentials:
@@ -46,7 +47,8 @@ class Credentials:
 
 
 def routes():
-    return dict(GET=['/healthz', '/routes'], POST=[KIT_LOOKUP, KIT_PUBLISH, KIT_REVERT])
+    return dict(GET=['/healthz', '/routes'],
+                POST=[KIT_LOOKUP, *RENEWAL_ROUTES, KIT_PUBLISH, KIT_REVERT])
 
 
 def kit_payload(request):
@@ -101,7 +103,12 @@ def make_server(portal, host='127.0.0.1', port=0, credentials=None):
                     if path in mutations and not owner.administrator:
                         raise Rejected('operator-required', 'Publication changes require operator access', 403)
                     values = kit_payload(self)
-                    kit_result = portal.search(values, owner) if path == KIT_LOOKUP else mutations[path](values)
+                    if path == KIT_LOOKUP:
+                        kit_result = portal.search(values, owner)
+                    elif path in RENEWAL_ROUTES:
+                        kit_result = portal.renew(values, owner)
+                    else:
+                        kit_result = mutations[path](values)
                 else:
                     kit_result = portal.health() if path == '/healthz' else dict(routes=routes())
                 self._finish(200, kit_result)

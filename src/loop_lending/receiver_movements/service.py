@@ -105,3 +105,56 @@ class PersonalAudioKitRegister:
             kit_response = evaluate_kit(read_kit_release(book, kit_chosen, self.kit_term_extractor), None, earlier)
             book['receipts'][receiver_pickup_need.kit_token] = {'principal': kit_principal, 'stamp': kit_stamp, 'against': kit_head_version, 'result': kit_response}
             return kit_response
+
+    @staticmethod
+    def find_receipt(book, reference):
+        """按原回执 request_id 或回执指纹定位已持久化的预借回执信封。"""
+        receipts = book.get('receipts', {})
+        entry = receipts.get(reference)
+        if entry is not None:
+            return reference, entry
+        for token, candidate in receipts.items():
+            result = candidate.get('result') if isinstance(candidate, dict) else None
+            if isinstance(result, dict) and result.get('receipt') == reference:
+                return token, candidate
+        return None, None
+
+    def locate_receipt(self, reference):
+        with self.document.locked() as book:
+            _, entry = self.find_receipt(book, reference)
+            return entry
+
+    def decide_renewal(self, receiver_pickup_need, kit_request_body, evaluate_renewal):
+        """续查回执的幂等出单。
+
+        与普通决策不同：续查令牌的重放不绑定出单时的目录版本——续查出单后
+        遇到超时、期间目录换版，同一续查请求重试必须取回原续查回执且不重复
+        出单。请求内容或调用主体变化仍返回 409。
+        """
+        kit_stamp = kit_fingerprint(kit_request_body)
+        kit_principal = receiver_pickup_need.actor.owner_key
+        renewal_token = receiver_pickup_need.kit_token
+        with self.document.locked(amend_kit=True) as book:
+            kit_head_version = book['head']
+            if not kit_head_version:
+                raise Rejected('catalog-empty', 'Initial catalog publication required', 503)
+            ledger = book.setdefault('renewals', {})
+            saved = ledger.get(renewal_token)
+            if saved is not None:
+                if (saved.get('principal'), saved.get('stamp')) != (kit_principal, kit_stamp):
+                    raise Rejected('renewal-id-in-use',
+                                   'This renewal identifier describes another request', 409)
+                return saved['result']
+            original_token, original_entry = self.find_receipt(book, receiver_pickup_need.previous)
+            if original_entry is None:
+                raise Rejected('original-receipt-not-found',
+                               'The referenced preloan receipt is not on file', 404)
+            kit_response = evaluate_renewal(book, original_token, original_entry)
+            ledger[renewal_token] = {
+                'principal': kit_principal,
+                'stamp': kit_stamp,
+                'against': kit_head_version,
+                'original': original_token,
+                'result': kit_response,
+            }
+            return kit_response

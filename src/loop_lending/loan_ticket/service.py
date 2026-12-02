@@ -13,7 +13,9 @@ def write_loan_ticket(kit_edition, kit_query, kit_options, screened, kit_context
                       len(kit_context.kit_matches), len(kit_docket.items))
     kit_response = {'state': READY if kit_docket.items else FALLBACK, 'items': kit_docket.items,
                 'release': kit_edition.kit_edition_id, 'live_release': kit_edition.kit_head_version, 'at': kit_query.receiver_pickup_need.kit_as_of,
-                'request_id': kit_query.receiver_pickup_need.kit_token, 'matched_terms': list(kit_query.kit_terms), 'rewrites': list(kit_query.kit_changes),
+                'request_id': kit_query.receiver_pickup_need.kit_token,
+                'query_text': kit_query.receiver_pickup_need.text,
+                'matched_terms': list(kit_query.kit_terms), 'rewrites': list(kit_query.kit_changes),
                 'kit_processing_counts': kit_counts.as_dict(), 'reasons': reconcile_reasons(kit_options, screened, kit_context, kit_selection),
                 'notes': list(kit_selection.notes)} | kit_docket.extra | plan_borrowing_report(kit_docket, kit_selection, kit_query, kit_edition)
     if kit_query.write_loan_ticket:
